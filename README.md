@@ -15,8 +15,10 @@ uv build           # build sdist and wheel into dist/
 
 ## CI/CD
 
-- `.github/workflows/ci.yml` runs on pushes to `main` and on pull requests. It
-  tests Python 3.14 and 3.15 on Ubuntu.
-- `.github/workflows/release.yml` runs when a `v*` tag is pushed. It checks that
-  the tag matches the version in `pyproject.toml`, builds the distributions, and
-  creates a GitHub Release with them attached.
+- `.github/workflows/ci.yml` runs on pull requests (and when called by the
+  release workflow). It tests Python 3.14 and 3.15 on Ubuntu.
+- `.github/workflows/release.yml` runs on every push to `main`. It runs CI first,
+  then bumps the patch version in `pyproject.toml` and `uv.lock` (0.1.0 → 0.1.1),
+  commits the bump, tags `vX.Y.Z`, builds the distributions, and creates a GitHub
+  Release with them attached. Direct pushes to `main` are released, so protect
+  `main` with a PR workflow if you want review first.
