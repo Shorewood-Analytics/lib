@@ -7,6 +7,12 @@ wheels/
 *.egg-info
 *.so
 
+# Release artifacts (never commit; GitHub quota is shared across the org)
+*.whl
+*.egg
+*.tar.gz
+*.zip
+
 # Virtual environments
 .venv
 venv/
