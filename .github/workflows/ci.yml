@@ -30,10 +30,18 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v10
-        with:
-          enable-cache: true
+      # The org only allows GitHub-owned actions, so uv is installed with
+      # Astral's official installer, pinned to 0.13.10 (the version used
+      # locally and the lower bound of the uv_build pin in pyproject.toml).
+      - name: Install uv
+        env:
+          UV_VERSION: "0.13.10"
+        run: |
+          curl -LsSf "https://astral.sh/uv/${UV_VERSION}/install.sh" | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Show uv version
+        run: uv --version
 
       - name: Verify lockfile is up to date
         run: uv lock --check
