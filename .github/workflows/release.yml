@@ -1,7 +1,7 @@
 name: Release
 
 # Every push to main: run CI (ci.yml), then bump the patch version, build,
-# commit the bump, tag it vX.Y.Z, push, and publish a GitHub Release.
+# commit the bump, tag it vX.Y.Z, push, and create a GitHub Release (notes only).
 #
 # The bump commit is pushed with GITHUB_TOKEN. GitHub does not start new
 # workflow runs from GITHUB_TOKEN pushes, so this cannot loop.
@@ -57,7 +57,9 @@ jobs:
           uv version --bump patch
           echo "VERSION=$(uv version --short)" >> "$GITHUB_ENV"
 
-      - name: Build distributions
+      # Check that the package still builds. Output stays on the runner and is
+      # never uploaded: no release assets, no Actions artifacts (org quota).
+      - name: Check that the package builds
         run: uv build
 
       - name: Commit version bump, tag, and push
@@ -69,9 +71,18 @@ jobs:
           git tag "v${VERSION}"
           git push origin "HEAD:main" "v${VERSION}"
 
-      - name: Create GitHub Release
+      # Notes only. No files are passed, so nothing is attached.
+      - name: Create GitHub Release (notes only, no artifacts)
         run: >
-          gh release create "v${VERSION}" dist/*
+          gh release create "v${VERSION}"
           --title "v${VERSION}"
           --generate-notes
           --verify-tag
+
+      - name: Fail if any asset was attached
+        run: |
+          count="$(gh release view "v${VERSION}" --json assets --jq '.assets | length')"
+          if [ "${count}" != "0" ]; then
+            echo "Release v${VERSION} has ${count} asset(s); expected none" >&2
+            exit 1
+          fi

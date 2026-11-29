@@ -19,8 +19,9 @@ uv build           # build sdist and wheel into dist/
   release workflow). It tests Python 3.14 and 3.15 on Ubuntu.
 - `.github/workflows/release.yml` runs on every push to `main`. It runs CI first,
   then bumps the patch version in `pyproject.toml` and `uv.lock` (0.1.0 → 0.1.1),
-  commits the bump, tags `vX.Y.Z`, builds the distributions, and creates a GitHub
-  Release with them attached. Direct pushes to `main` are released, so protect
+  commits the bump, tags `vX.Y.Z`, checks that the package builds, and creates a
+  GitHub Release with notes only. No artifacts are attached, because GitHub
+  release assets and Actions artifacts count against the org's storage quota. Direct pushes to `main` are released, so protect
   `main` with a PR workflow if you want review first.
 
 ## Publishing
