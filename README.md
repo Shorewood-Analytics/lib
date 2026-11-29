@@ -22,3 +22,9 @@ uv build           # build sdist and wheel into dist/
   commits the bump, tags `vX.Y.Z`, builds the distributions, and creates a GitHub
   Release with them attached. Direct pushes to `main` are released, so protect
   `main` with a PR workflow if you want review first.
+
+## Publishing
+
+This package must not be published to PyPI. `pyproject.toml` carries the
+`Private :: Do Not Upload` classifier, which PyPI rejects. Releases are GitHub
+Releases only.

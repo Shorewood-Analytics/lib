@@ -6,7 +6,8 @@ name: Release
 # The bump commit is pushed with GITHUB_TOKEN. GitHub does not start new
 # workflow runs from GITHUB_TOKEN pushes, so this cannot loop.
 # If main moves while this runs, the push is rejected rather than overwritten.
-# Publishing to PyPI is intentionally not configured yet.
+# This project must NEVER be published to PyPI. There is no publish step, and
+# pyproject.toml carries the "Private :: Do Not Upload" classifier as a guard.
 
 on:
   push:
